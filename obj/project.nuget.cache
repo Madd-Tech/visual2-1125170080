@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "sF5NZ0JiUrM=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Ahmad\\source\\repos\\visual2-1125170080\\visual2-1125170080\\visual2-1125170080.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Ahmad\\.nuget\\packages\\microsoft.web.webview2\\1.0.4191.47\\microsoft.web.webview2.1.0.4191.47.nupkg.sha512"
+  ],
+  "logs": []
+}
