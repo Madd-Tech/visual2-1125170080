@@ -4,8 +4,29 @@
     <Compile Update="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Views\ForgotPasswordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Views\IndexForm.cs">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Views\SideMenuContents\ContentBalance.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Views\SideMenuContents\ContentHistory.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Views\SideMenuContents\ContentHome.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Views\SideMenuContents\ContentSettingMenu.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Views\SideMenuContents\ContentTransfer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Views\SideMenuContents\ContentWithDraw.cs">
+      <SubType>UserControl</SubType>
     </Compile>
   </ItemGroup>
 </Project>
