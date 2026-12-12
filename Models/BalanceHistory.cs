@@ -12,5 +12,7 @@ namespace visual2_1125170080.Models
         public double AmountDiff { get; set; }
         public double CurrentAmount { get; set; }
         public string TransactionName { get; set; } = string.Empty;
+        public bool IsOutgoing { get; set; }
+        public string Note { get; set; } = string.Empty;
     }
 }

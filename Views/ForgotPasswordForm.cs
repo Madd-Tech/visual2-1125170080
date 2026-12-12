@@ -71,7 +71,7 @@ namespace MovingMoney.Views.Forms
                 await smtpClient.SendMailAsync(mailMessage); // method untuk kirim email
 
                 var hashPassword = BCrypt.Net.BCrypt.HashPassword(newPassword);
-                user.PasswordHash = hashPassword; // password member lama ditimpa dengan password baru yang sudah di hash
+                //user.PasswordHash = hashPassword; // password member lama ditimpa dengan password baru yang sudah di hash
                 
 
                 MessageBox.Show("Email reset password berhasil dikirim.");

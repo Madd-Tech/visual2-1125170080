@@ -11,5 +11,7 @@ namespace visual2_1125170080.Models
         public string Purpose { get; set; } = string.Empty;
         public Guid UserId { get; set; }
         public User? User { get; set; }
+
+        public ICollection<Balance> Balances { get; set; } = new HashSet<Balance>();
     }
 }

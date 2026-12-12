@@ -61,6 +61,7 @@
             labelLogout.Size = new Size(105, 39);
             labelLogout.TabIndex = 2;
             labelLogout.Text = "Logout";
+            labelLogout.Click += labelLogout_Click_1;
             // 
             // labelTitle
             // 
@@ -88,7 +89,7 @@
             webView2Navbar.DefaultBackgroundColor = Color.White;
             webView2Navbar.Location = new Point(308, 5);
             webView2Navbar.Name = "webView2Navbar";
-            webView2Navbar.Size = new Size(1061, 150);
+            webView2Navbar.Size = new Size(1246, 150);
             webView2Navbar.TabIndex = 2;
             webView2Navbar.ZoomFactor = 1D;
             // 
@@ -97,7 +98,7 @@
             panelContent.BackColor = Color.FromArgb(255, 192, 192);
             panelContent.Location = new Point(308, 161);
             panelContent.Name = "panelContent";
-            panelContent.Size = new Size(1061, 665);
+            panelContent.Size = new Size(1246, 782);
             panelContent.TabIndex = 3;
             panelContent.Paint += panelContent_Paint;
             // 
@@ -125,7 +126,7 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1364, 827);
+            ClientSize = new Size(1566, 915);
             Controls.Add(labelProfile);
             Controls.Add(labelRole);
             Controls.Add(panelContent);

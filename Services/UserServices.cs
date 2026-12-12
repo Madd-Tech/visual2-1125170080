@@ -18,12 +18,12 @@ namespace visual2_1125170080.Services
         Task AddOrUpdateSync(User user);
         Task DeleteAsync(Guid id);
         Task InsertSeed();
-        Task<User> RegistByGmail(GoogleJsonWebSignature.Payload signedParameter);
+        Task<User> RegistByGmail(GoogleJsonWebSignature.Payload signedParameter, User? user, string roleName);
     }
     public class UserServices : IUserServices
          {
         private readonly AppDbContext db;
-        private readonly User operatorUser;
+        private readonly User operatorUser; // ketik sampai sini
 
         public UserServices(AppDbContext dbPassing, User operatorUserPassing)
         {
@@ -71,7 +71,7 @@ namespace visual2_1125170080.Services
 
         public async Task<User?> GetUserByEmail(string email)
         {
-            return await db.Users.FirstOrDefaultAsync(u => u.Email == email);
+            return await db.Users.Include(u => u.Role).FirstOrDefaultAsync(u => u.Email == email);
         }
 
         public async Task<User?> GetUserByIdAsync(Guid id)
@@ -81,16 +81,16 @@ namespace visual2_1125170080.Services
 
         public async Task InsertSeed()
         {
-            User user = await db.Users.FirstOrDefaultAsync(u => u.Username == "A");
+            User user = await db.Users.FirstOrDefaultAsync(u => u.Username == "crash");
             if (user == null)
             {
                 Role role = await db.Roles.FirstOrDefaultAsync(r => r.Name == "Master System");
                 user = new User
                 {
-                    Username = "A",
-                    PasswordHash ="admin",
+                    Username = "crash",
+                    PasswordHash = Encoding.UTF8.GetBytes("admin"),
                     PasswordSalt = Encoding.UTF8.GetBytes("salt"),
-                    Email = "1125170080@global.ac.id",
+                    Email = "1125170080@global.ac.id", // email master system
                     CreateAt = DateTime.UtcNow,
                     IsSystemMaster = true,
                     RoleId = role != null ? role.Id : Guid.Empty,
@@ -112,30 +112,23 @@ namespace visual2_1125170080.Services
             }
         }
 
-        public async Task<User> RegistByGmail(GoogleJsonWebSignature.Payload signedParameter)
+        public async Task<User> RegistByGmail(GoogleJsonWebSignature.Payload signedParameter, User? user, string roleName)
         {
-            User? user = await db.Users.FirstOrDefaultAsync(u => u.Email == signedParameter.Email);
+            //User? user = await db.Users.FirstOrDefaultAsync(u => u.Email == signedParameter.Email);
             if (user == null)
             {
-                Role? adminRole = await db.Roles.FirstOrDefaultAsync(r => r.Name == "Admin");
-                if (adminRole == null)
-                {
-                    throw new InvalidOperationException("Role 'Admin' belum ada. Jalankan InsertSeedRole terlebih dahulu.");
-                }
-
                 user = new User
                 {
                     Username = signedParameter.Name,
                     Email = signedParameter.Email,
                     CreateAt = DateTime.UtcNow,
                     IsSystemMaster = false,
-                    RoleId = adminRole.Id
+                    RoleId = (await db.Roles.FirstOrDefaultAsync(r => r.Name == roleName))?.Id ?? Guid.Empty
                 };
                 await db.Users.AddAsync(user);
                 await db.SaveChangesAsync();
             }
             return user;
-
         }
     }
    

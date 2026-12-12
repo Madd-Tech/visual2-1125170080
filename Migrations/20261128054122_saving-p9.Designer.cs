@@ -12,8 +12,8 @@ using visual2_1125170080.Data;
 namespace visual2_1125170080.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261031055811_P6")]
-    partial class P6
+    [Migration("20261128054122_saving-p9")]
+    partial class savingp9
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -72,6 +72,169 @@ namespace visual2_1125170080.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Accounts");
+                });
+
+            modelBuilder.Entity("visual2_1125170080.Models.Balance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("AccountId")
+                        .HasColumnType("uuid");
+
+                    b.Property<double>("Amount")
+                        .HasColumnType("double precision");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId");
+
+                    b.ToTable("Balances");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("c0000000-0000-0000-0000-000000000001"),
+                            Amount = 1500000.0
+                        });
+                });
+
+            modelBuilder.Entity("visual2_1125170080.Models.BalanceHistory", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<double>("AmountDiff")
+                        .HasColumnType("double precision");
+
+                    b.Property<Guid>("BalanceId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreateAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CreateBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<double>("CurrentAmount")
+                        .HasColumnType("double precision");
+
+                    b.Property<DateTime?>("DeleteAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeleteBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsOutgoing")
+                        .HasColumnType("boolean");
+
+                    b.Property<double>("LastAmount")
+                        .HasColumnType("double precision");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TransactionName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdateAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UpdateBy")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BalanceId");
+
+                    b.ToTable("BalanceHistories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("d0000000-0000-0000-0000-000000000001"),
+                            AmountDiff = 2000000.0,
+                            BalanceId = new Guid("c0000000-0000-0000-0000-000000000001"),
+                            CreateAt = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentAmount = 2000000.0,
+                            IsDeleted = false,
+                            IsOutgoing = false,
+                            LastAmount = 0.0,
+                            Note = "",
+                            TransactionName = "Setor Tunai"
+                        },
+                        new
+                        {
+                            Id = new Guid("d0000000-0000-0000-0000-000000000002"),
+                            AmountDiff = -500000.0,
+                            BalanceId = new Guid("c0000000-0000-0000-0000-000000000001"),
+                            CreateAt = new DateTime(2026, 10, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentAmount = 1500000.0,
+                            IsDeleted = false,
+                            IsOutgoing = false,
+                            LastAmount = 2000000.0,
+                            Note = "",
+                            TransactionName = "Tarik Tunai"
+                        },
+                        new
+                        {
+                            Id = new Guid("d0000000-0000-0000-0000-000000000003"),
+                            AmountDiff = -250000.0,
+                            BalanceId = new Guid("c0000000-0000-0000-0000-000000000001"),
+                            CreateAt = new DateTime(2026, 10, 5, 13, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentAmount = 1250000.0,
+                            IsDeleted = false,
+                            IsOutgoing = false,
+                            LastAmount = 1500000.0,
+                            Note = "",
+                            TransactionName = "Transfer"
+                        },
+                        new
+                        {
+                            Id = new Guid("d0000000-0000-0000-0000-000000000004"),
+                            AmountDiff = 1000000.0,
+                            BalanceId = new Guid("c0000000-0000-0000-0000-000000000001"),
+                            CreateAt = new DateTime(2026, 10, 10, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentAmount = 2250000.0,
+                            IsDeleted = false,
+                            IsOutgoing = false,
+                            LastAmount = 1250000.0,
+                            Note = "",
+                            TransactionName = "Setor Tunai"
+                        },
+                        new
+                        {
+                            Id = new Guid("d0000000-0000-0000-0000-000000000005"),
+                            AmountDiff = -350000.0,
+                            BalanceId = new Guid("c0000000-0000-0000-0000-000000000001"),
+                            CreateAt = new DateTime(2026, 10, 15, 15, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentAmount = 1900000.0,
+                            IsDeleted = false,
+                            IsOutgoing = false,
+                            LastAmount = 2250000.0,
+                            Note = "",
+                            TransactionName = "Pembayaran Listrik"
+                        },
+                        new
+                        {
+                            Id = new Guid("d0000000-0000-0000-0000-000000000006"),
+                            AmountDiff = -400000.0,
+                            BalanceId = new Guid("c0000000-0000-0000-0000-000000000001"),
+                            CreateAt = new DateTime(2026, 10, 20, 11, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentAmount = 1500000.0,
+                            IsDeleted = false,
+                            IsOutgoing = false,
+                            LastAmount = 1900000.0,
+                            Note = "",
+                            TransactionName = "Transfer"
+                        });
                 });
 
             modelBuilder.Entity("visual2_1125170080.Models.FinanceSetting", b =>
@@ -177,10 +340,23 @@ namespace visual2_1125170080.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Roles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a0000000-0000-0000-0000-000000000001"),
+                            CreateAt = new DateTime(2026, 10, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Role untuk data seed Balance",
+                            IsDeleted = false,
+                            Name = "Nasabah"
+                        });
                 });
 
             modelBuilder.Entity("visual2_1125170080.Models.RoleMenu", b =>
                 {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid>("RoleId")
                         .HasColumnType("uuid");
 
@@ -193,10 +369,9 @@ namespace visual2_1125170080.Migrations
                     b.Property<Guid?>("AssignedBy")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                    b.HasKey("Id", "RoleId", "SideMenuId");
 
-                    b.HasKey("RoleId", "SideMenuId");
+                    b.HasIndex("RoleId");
 
                     b.HasIndex("SideMenuId");
 
@@ -291,8 +466,8 @@ namespace visual2_1125170080.Migrations
                     b.Property<string>("LastName")
                         .HasColumnType("text");
 
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("text");
+                    b.Property<byte[]>("PasswordHash")
+                        .HasColumnType("bytea");
 
                     b.Property<byte[]>("PasswordSalt")
                         .HasColumnType("bytea");
@@ -315,6 +490,22 @@ namespace visual2_1125170080.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000001"),
+                            CoopCode = "",
+                            CoopName = "",
+                            CreateAt = new DateTime(2026, 10, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "nasabah.seed@uts.local",
+                            FirstName = "Nasabah",
+                            IsDeleted = false,
+                            IsSystemMaster = false,
+                            LastName = "Seed",
+                            RoleId = new Guid("a0000000-0000-0000-0000-000000000001"),
+                            Username = "nasabah_seed"
+                        });
                 });
 
             modelBuilder.Entity("visual2_1125170080.Models.Account", b =>
@@ -326,6 +517,27 @@ namespace visual2_1125170080.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("visual2_1125170080.Models.Balance", b =>
+                {
+                    b.HasOne("visual2_1125170080.Models.Account", "Account")
+                        .WithMany("Balances")
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Account");
+                });
+
+            modelBuilder.Entity("visual2_1125170080.Models.BalanceHistory", b =>
+                {
+                    b.HasOne("visual2_1125170080.Models.Balance", "Balance")
+                        .WithMany("BalanceHistories")
+                        .HasForeignKey("BalanceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Balance");
                 });
 
             modelBuilder.Entity("visual2_1125170080.Models.FinanceSetting", b =>
@@ -377,6 +589,16 @@ namespace visual2_1125170080.Migrations
                         .IsRequired();
 
                     b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("visual2_1125170080.Models.Account", b =>
+                {
+                    b.Navigation("Balances");
+                });
+
+            modelBuilder.Entity("visual2_1125170080.Models.Balance", b =>
+                {
+                    b.Navigation("BalanceHistories");
                 });
 
             modelBuilder.Entity("visual2_1125170080.Models.Role", b =>

@@ -75,9 +75,59 @@ namespace visual2_1125170080
             return payload;
         }
 
-        private void buttonLogin_Click_1(object sender, EventArgs e)
+        private async void buttonLogin_Click_1(object sender, EventArgs e)
         {
-            IndexForm indexForm = new IndexForm(dbConnection,null);
+            try
+            {
+                UserServices userService = new UserServices(dbConnection, null);
+                MasterDataService masterDataService = new MasterDataService(dbConnection, null);
+                await masterDataService.InsertSeedRole(); // data hardcode: insert manual
+                await userService.InsertSeed(); // data hardcode: insert manual
+
+                string username = textBox1.Text.Trim();
+                string password = textBox2.Text.Trim();
+
+                if (string.IsNullOrWhiteSpace(username) || username == "Username")
+                {
+                    MessageBox.Show("Username wajib diisi.", "Login",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                List<User> users = await userService.GetAllUsersAsync();
+                User? user = users.FirstOrDefault(u => u.Username == username);
+
+                if (user == null)
+                {
+                    MessageBox.Show("Username tidak ditemukan.", "Login",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                string storedPassword = user.PasswordHash != null
+                    ? System.Text.Encoding.UTF8.GetString(user.PasswordHash)
+                    : string.Empty;
+
+                if (storedPassword != password)
+                {
+                    MessageBox.Show("Password salah.", "Login",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                OpenIndexForm(user);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Login gagal: {ex.InnerException?.Message ?? ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void OpenIndexForm(User? user)
+        {
+            IndexForm indexForm = new IndexForm(dbConnection, user);
+            indexForm.FormClosed += (s, args) => this.Close();
             indexForm.Show();
             this.Hide();
         }
@@ -86,6 +136,7 @@ namespace visual2_1125170080
         {
             try
             {
+                ClearGoogleTokenCacheAsync();
                 GoogleJsonWebSignature.Payload? signedParameter = await LoginAsync();
                 if (signedParameter == null)
                 {
@@ -96,13 +147,21 @@ namespace visual2_1125170080
                 MasterDataService masterDataService = new MasterDataService(dbConnection, null);
                 await masterDataService.InsertSeedRole(); // data hardcode: insert manual
                 await userService.InsertSeed(); // data hardcode: insert manual
-                User user = await userService.RegistByGmail(signedParameter);
-                if (user != null)
+                User? user = await userService.GetUserByEmail(signedParameter.Email);
+                if (user == null)
                 {
-                    IndexForm indexForm1 = new IndexForm(dbConnection, user);
-                    indexForm1.Show();
-                    this.Hide();
+                    DialogResult result = MessageBox.Show("Apakah Anda ingin mendaftar dengan email " + signedParameter.Email + " sebagai Member?", "Konfirmasi Pendaftaran",
+                        MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    string roleName = result == DialogResult.Yes ? "Member" : "Admin";
+                    user = await userService.RegistByGmail(signedParameter, user, roleName);
                 }
+                else
+                {
+                    MessageBox.Show("Selamat datang kembali, " + user.Username + "!");
+                }
+
+                OpenIndexForm(user);
+             
             }
             catch (Exception ex)
             {

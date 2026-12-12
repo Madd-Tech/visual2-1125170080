@@ -92,7 +92,7 @@
             buttonDeleteRole.TabIndex = 3;
             buttonDeleteRole.Text = "Delete Role";
             buttonDeleteRole.UseVisualStyleBackColor = true;
-        
+            buttonDeleteRole.Click += buttonDeleteRole_Click;
             // 
             // label1
             // 
@@ -102,7 +102,6 @@
             label1.Size = new Size(98, 25);
             label1.TabIndex = 4;
             label1.Text = "Role Name";
-       
             // 
             // textRoleName
             // 
@@ -284,7 +283,6 @@
             Controls.Add(dataGridRole);
             Name = "ContentSettingMenu";
             Size = new Size(1334, 814);
-           
             ((System.ComponentModel.ISupportInitialize)dataGridRole).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridSideMenu).EndInit();
             ResumeLayout(false);

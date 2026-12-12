@@ -10,13 +10,13 @@ namespace visual2_1125170080.Models
         private double amount;
 
         public Guid Id { get; set; } = Guid.NewGuid();
-        public Guid UserId { get; set; }
-        public User User { get; set; } = null!;
+        public Guid? AccountId { get; set; }
+        public  Account Account { get; set; }
 
         public double Amount
         {
             get => amount;
-            private set
+             set
             {
                 if (value < 0)
                     throw new ArgumentException("Saldo tidak boleh negatif");
@@ -24,7 +24,7 @@ namespace visual2_1125170080.Models
             }
         }
 
-        public ICollection<BalanceHistory> Histories { get; set; } = new HashSet<BalanceHistory>();
+        public ICollection<BalanceHistory> BalanceHistories { get; set; } = new HashSet<BalanceHistory>();
 
         public void Credit(double value)
         {

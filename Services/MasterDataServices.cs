@@ -35,17 +35,20 @@ namespace visual2_1125170080.Services
                 operatorUser = operatorUserPassing;
             }
 
-            public async Task AddOrUpdateRole(Role role)    
+            public async Task AddOrUpdateRole(Role role)
             {
-                if (role.Id == Guid.Empty)
+                // BaseEntity.Id selalu diisi Guid.NewGuid(), jadi Guid.Empty tidak bisa
+                // dipakai untuk membedakan data baru. Cek langsung ke database.
+                bool exists = await db.Roles.AnyAsync(r => r.Id == role.Id);
+                if (!exists)
                 {
-                    role.CreateBy = operatorUser.Id;
+                    role.CreateBy = operatorUser?.Id;
                     role.CreateAt = DateTime.UtcNow;
                     await db.Roles.AddAsync(role);
                 }
                 else
                 {
-                    role.UpdateBy = operatorUser.Id;
+                    role.UpdateBy = operatorUser?.Id;
                     role.UpdateAt = DateTime.UtcNow;
                     db.Roles.Update(role);
                 }
@@ -54,15 +57,16 @@ namespace visual2_1125170080.Services
 
             public async Task AddOrUpdateSideMenu(SideMenu sideMenu)
             {
-                if (sideMenu.Id == Guid.Empty)
+                //bool exists = await db.SideMenus.AnyAsync(sm => sm.Id == sideMenu.Id);
+                if (sideMenu.CreateBy == null)
                 {
-                    sideMenu.CreateBy = operatorUser.Id;
+                    sideMenu.CreateBy = operatorUser?.Id;
                     sideMenu.CreateAt = DateTime.UtcNow;
                     await db.SideMenus.AddAsync(sideMenu);
                 }
                 else
                 {
-                    sideMenu.UpdateBy = operatorUser.Id;
+                    sideMenu.UpdateBy = operatorUser?.Id;
                     sideMenu.UpdateAt = DateTime.UtcNow;
                     db.SideMenus.Update(sideMenu);
                 }
@@ -75,7 +79,7 @@ namespace visual2_1125170080.Services
                 if (role != null)
                 {
                     role.DeleteAt = DateTime.UtcNow;
-                    role.DeleteBy = operatorUser.Id;
+                    role.DeleteBy = operatorUser?.Id;
                     role.IsDeleted = true;
                     db.Roles.Update(role);
                     await db.SaveChangesAsync();
@@ -88,7 +92,7 @@ namespace visual2_1125170080.Services
                 if (sideMenu != null)
                 {
                     sideMenu.DeleteAt = DateTime.UtcNow;
-                    sideMenu.DeleteBy = operatorUser.Id;
+                    sideMenu.DeleteBy = operatorUser?.Id;
                     sideMenu.IsDeleted = true;
                     db.SideMenus.Update(sideMenu);
                     await db.SaveChangesAsync();
@@ -97,7 +101,6 @@ namespace visual2_1125170080.Services
 
             public async Task<List<Role>> GetRolesAsync()
             {
-                db.Roles.ToListAsync(); // contoh select di ORM
                 List<Role> roles = await db.Roles.Where(r => !r.IsDeleted).ToListAsync();
                 return roles;
             }

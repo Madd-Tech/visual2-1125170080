@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using visual2_1125170080.Data;
 using visual2_1125170080.Models;
@@ -49,10 +50,12 @@ namespace visual2_1125170080.Views.Components
                     }
 
                 }
-                else
+                else if (oprUser != null)
                 {
                     RoleMenuService roleMenuService = new RoleMenuService(dbConnection, oprUser);
                     List<RoleMenu> roleMenus = await roleMenuService.GetRoleMenusByUserRoleAsync(oprUser);
+
+                    roleMenus = roleMenus.Where(rm => rm.SideMenu != null).ToList();
 
                     for (int i = 0; i < roleMenus.Count; i++)
                     {
@@ -88,18 +91,21 @@ namespace visual2_1125170080.Views.Components
             private void ChangeContent(string currentMenu, Panel panelContent)
             {
                 panelContent.Controls.Clear();
-                UserControl? content = currentMenu switch
-                {
-                    //"Home" => new ContentHome(dbConnection, oprUser),
-                    "Balance" => new ContentBalance(dbConnection, oprUser),
-                    "Setting Menu" => new ContentSettingMenu(dbConnection, oprUser),
-                    //"Withdraw" => new ContentWithDraw(dbConnection, oprUser),
-                    //"Transfer" => new ContentTransfer(dbConnection, oprUser),
-                    //"History" => new ContentHistory(dbConnection, oprUser),
-                    _ => null
-                };
+            UserControl? content = currentMenu switch
+            {
+                //"Home" => new ContentHome(dbConnection, oprUser),
+                "Setting Menu" => new ContentSettingMenu(dbConnection, oprUser),
+                "Withdraw" or "WithDraw" or "Tarik Saldo" => new ContentWithDraw(dbConnection, oprUser),
+                //"Transfer" => new ContentTransfer(dbConnection, oprUser),
+                //"History" => new ContentHistory(dbConnection, oprUser),
+                //"Balance" => new ContentBalance(dbConnection, oprUser),
+                "Saving" => new ContentSaving(dbConnection, oprUser),
+                "Account" => new ContentAccount(dbConnection, oprUser),
+                _ => null
+            };
 
-                if (content != null)
+
+            if (content != null)
                 {
                     content.Dock = DockStyle.Fill;
                     panelContent.Controls.Add(content);

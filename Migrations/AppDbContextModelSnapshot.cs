@@ -77,15 +77,15 @@ namespace visual2_1125170080.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("AccountId")
+                        .HasColumnType("uuid");
+
                     b.Property<double>("Amount")
                         .HasColumnType("double precision");
 
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("AccountId");
 
                     b.ToTable("Balances");
 
@@ -93,8 +93,7 @@ namespace visual2_1125170080.Migrations
                         new
                         {
                             Id = new Guid("c0000000-0000-0000-0000-000000000001"),
-                            Amount = 1500000.0,
-                            UserId = new Guid("b0000000-0000-0000-0000-000000000001")
+                            Amount = 1500000.0
                         });
                 });
 
@@ -128,8 +127,15 @@ namespace visual2_1125170080.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("IsOutgoing")
+                        .HasColumnType("boolean");
+
                     b.Property<double>("LastAmount")
                         .HasColumnType("double precision");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("TransactionName")
                         .IsRequired()
@@ -156,7 +162,9 @@ namespace visual2_1125170080.Migrations
                             CreateAt = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             CurrentAmount = 2000000.0,
                             IsDeleted = false,
+                            IsOutgoing = false,
                             LastAmount = 0.0,
+                            Note = "",
                             TransactionName = "Setor Tunai"
                         },
                         new
@@ -167,7 +175,9 @@ namespace visual2_1125170080.Migrations
                             CreateAt = new DateTime(2026, 10, 3, 10, 0, 0, 0, DateTimeKind.Utc),
                             CurrentAmount = 1500000.0,
                             IsDeleted = false,
+                            IsOutgoing = false,
                             LastAmount = 2000000.0,
+                            Note = "",
                             TransactionName = "Tarik Tunai"
                         },
                         new
@@ -178,7 +188,9 @@ namespace visual2_1125170080.Migrations
                             CreateAt = new DateTime(2026, 10, 5, 13, 0, 0, 0, DateTimeKind.Utc),
                             CurrentAmount = 1250000.0,
                             IsDeleted = false,
+                            IsOutgoing = false,
                             LastAmount = 1500000.0,
+                            Note = "",
                             TransactionName = "Transfer"
                         },
                         new
@@ -189,7 +201,9 @@ namespace visual2_1125170080.Migrations
                             CreateAt = new DateTime(2026, 10, 10, 9, 0, 0, 0, DateTimeKind.Utc),
                             CurrentAmount = 2250000.0,
                             IsDeleted = false,
+                            IsOutgoing = false,
                             LastAmount = 1250000.0,
+                            Note = "",
                             TransactionName = "Setor Tunai"
                         },
                         new
@@ -200,7 +214,9 @@ namespace visual2_1125170080.Migrations
                             CreateAt = new DateTime(2026, 10, 15, 15, 0, 0, 0, DateTimeKind.Utc),
                             CurrentAmount = 1900000.0,
                             IsDeleted = false,
+                            IsOutgoing = false,
                             LastAmount = 2250000.0,
+                            Note = "",
                             TransactionName = "Pembayaran Listrik"
                         },
                         new
@@ -211,7 +227,9 @@ namespace visual2_1125170080.Migrations
                             CreateAt = new DateTime(2026, 10, 20, 11, 0, 0, 0, DateTimeKind.Utc),
                             CurrentAmount = 1500000.0,
                             IsDeleted = false,
+                            IsOutgoing = false,
                             LastAmount = 1900000.0,
+                            Note = "",
                             TransactionName = "Transfer"
                         });
                 });
@@ -333,6 +351,9 @@ namespace visual2_1125170080.Migrations
 
             modelBuilder.Entity("visual2_1125170080.Models.RoleMenu", b =>
                 {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid>("RoleId")
                         .HasColumnType("uuid");
 
@@ -345,10 +366,9 @@ namespace visual2_1125170080.Migrations
                     b.Property<Guid?>("AssignedBy")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                    b.HasKey("Id", "RoleId", "SideMenuId");
 
-                    b.HasKey("RoleId", "SideMenuId");
+                    b.HasIndex("RoleId");
 
                     b.HasIndex("SideMenuId");
 
@@ -443,8 +463,8 @@ namespace visual2_1125170080.Migrations
                     b.Property<string>("LastName")
                         .HasColumnType("text");
 
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("text");
+                    b.Property<byte[]>("PasswordHash")
+                        .HasColumnType("bytea");
 
                     b.Property<byte[]>("PasswordSalt")
                         .HasColumnType("bytea");
@@ -498,19 +518,18 @@ namespace visual2_1125170080.Migrations
 
             modelBuilder.Entity("visual2_1125170080.Models.Balance", b =>
                 {
-                    b.HasOne("visual2_1125170080.Models.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasOne("visual2_1125170080.Models.Account", "Account")
+                        .WithMany("Balances")
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
-                    b.Navigation("User");
+                    b.Navigation("Account");
                 });
 
             modelBuilder.Entity("visual2_1125170080.Models.BalanceHistory", b =>
                 {
                     b.HasOne("visual2_1125170080.Models.Balance", "Balance")
-                        .WithMany("Histories")
+                        .WithMany("BalanceHistories")
                         .HasForeignKey("BalanceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -569,9 +588,14 @@ namespace visual2_1125170080.Migrations
                     b.Navigation("Role");
                 });
 
+            modelBuilder.Entity("visual2_1125170080.Models.Account", b =>
+                {
+                    b.Navigation("Balances");
+                });
+
             modelBuilder.Entity("visual2_1125170080.Models.Balance", b =>
                 {
-                    b.Navigation("Histories");
+                    b.Navigation("BalanceHistories");
                 });
 
             modelBuilder.Entity("visual2_1125170080.Models.Role", b =>

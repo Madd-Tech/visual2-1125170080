@@ -177,27 +177,33 @@ namespace visual2_1125170080.Views.SideMenuContents
                 return;
             }
 
-            Role? role = textRoleId.Text == null || textRoleId.Text.Trim() == "" ?
-                new Role() : await masterDataService.GetRoleByIdAsync(Guid.Parse(textRoleId.Text));
-            role.Name = textRoleName.Text;
-            role.Description = textRoleDescription.Text;
-            await masterDataService.AddOrUpdateRole(role);
-            await LoadRoles();
-        }
-
-        private async void buttonDelete_Click(object sender, EventArgs e)
-        {
-            if (masterDataService is null)
+            try
             {
-                return;
-            }
+                Role? role = Guid.TryParse(textRoleId.Text, out Guid roleId)
+                    ? await masterDataService.GetRoleByIdAsync(roleId)
+                    : new Role();
 
-            if (Guid.TryParse(textRoleId.Text, out Guid roleId))
-            {
-                await masterDataService.DeleteRoleAsync(roleId);
+                if (role is null)
+                {
+                    MessageBox.Show("Role tidak ditemukan atau sudah dihapus.", "Save Role",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                role.Name = textRoleName.Text.Trim();
+                role.Description = textRoleDescription.Text.Trim();
+                await masterDataService.AddOrUpdateRole(role);
+
+                clearRole();
+                await LoadRoles();
+                MessageBox.Show("Role berhasil disimpan.", "Save Role",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            clearRole();
-            await LoadRoles();
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Gagal menyimpan role: {ex.InnerException?.Message ?? ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void clearRole()
@@ -293,6 +299,40 @@ namespace visual2_1125170080.Views.SideMenuContents
             List<CheckBox> checkBoxes = await CheckBoxMenu.LoadAllMenusByRole(dbConnection, oprUser, (Role)comboRoles.SelectedItem);
             panelListSideMenu.Controls.Clear();
             panelListSideMenu.Controls.AddRange(checkBoxes.ToArray());
+        }
+
+        private async void buttonDeleteRole_Click(object sender, EventArgs e)
+        {
+            if (masterDataService is null)
+            {
+                return;
+            }
+
+            if (!Guid.TryParse(textRoleId.Text, out Guid roleId))
+            {
+                MessageBox.Show("Pilih role yang akan dihapus dari tabel terlebih dahulu.", "Delete Role",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show($"Hapus role \"{textRoleName.Text}\"?", "Delete Role",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (confirm != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                await masterDataService.DeleteRoleAsync(roleId);
+                clearRole();
+                await LoadRoles();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Gagal menghapus role: {ex.InnerException?.Message ?? ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

@@ -53,7 +53,7 @@ namespace visual2_1125170080.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<RoleMenu>().HasKey(rm => new { rm.RoleId, rm.SideMenuId });
+            modelBuilder.Entity<RoleMenu>().HasKey(rm => new { rm.Id, rm.RoleId, rm.SideMenuId });
 
             modelBuilder.Entity<Role>()
                 .HasMany(r => r.RoleMenus)
@@ -94,14 +94,14 @@ namespace visual2_1125170080.Data
             modelBuilder.Entity<User>().HasQueryFilter(u => !u.IsDeleted);
 
             modelBuilder.Entity<Balance>()
-    .HasOne(b => b.User)
-    .WithMany()
-    .HasForeignKey(b => b.UserId)
+    .HasOne(b => b.Account)
+    .WithMany(a => a.Balances)
+    .HasForeignKey(b => b.AccountId)
     .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<BalanceHistory>()
                 .HasOne(h => h.Balance)
-                .WithMany(b => b.Histories)
+                .WithMany(b => b.BalanceHistories)
                 .HasForeignKey(h => h.BalanceId)
                 .OnDelete(DeleteBehavior.Cascade);
 
