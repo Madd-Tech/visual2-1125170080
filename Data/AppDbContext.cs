@@ -42,9 +42,10 @@ namespace visual2_1125170080.Data
         public DbSet<SideMenu> SideMenus { get; set; } = null!;
         public DbSet<RoleMenu> RoleMenus { get; set; } = null!;
         public DbSet<FinanceSetting> FinanceSettings { get; set; } = null!;
-        public DbSet<Account> Accounts { get; set; } = null!;
+        public DbSet<Account> Accounts { get; set; } = null!;   
         public DbSet<Balance> Balances { get; set; } = null!;
         public DbSet<BalanceHistory> BalanceHistories { get; set; } = null!;
+        public DbSet<ApiSetting> ApiSettings { get; set; } = null!;
 
 
 
@@ -92,6 +93,9 @@ namespace visual2_1125170080.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<User>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<ApiSetting>()
+    .HasQueryFilter(apset => !apset.IsDeleted)
+    .HasKey(apset => new { apset.Id, apset.CoopCode, apset.BaseUrl });
 
             modelBuilder.Entity<Balance>()
     .HasOne(b => b.Account)
